@@ -48,7 +48,7 @@ The October 2026 image refresh replaced conceptual hardware scenes with original
 
 ## Development and checks
 
-Node.js 22 and npm. On Windows, put the existing Git for Windows `usr/bin` directory on the shell's PATH for the `unzip` archive check.
+Use Node.js 22 and npm. The export check uses Python 3 (`python` on PATH) on Windows and `unzip` on macOS and Linux to test the roadmap document.
 
 ```sh
 npm ci

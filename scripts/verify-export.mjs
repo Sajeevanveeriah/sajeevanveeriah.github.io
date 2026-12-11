@@ -27,7 +27,18 @@ const required = [
 for (const file of required) assert.ok(statSync(join(root, file), { throwIfNoEntry: false })?.size > 0 || file === '.nojekyll' && existsSync(join(root, file)), `missing or empty out/${file}`)
 assert.ok(!existsSync(join(root, 'assets/Resume_Sajeevan_Veeriah.docx')), 'the DOCX resume must not be published')
 assert.deepEqual(readFileSync(join(root, 'assets/Resume_Sajeevan_Veeriah.pdf')), readFileSync('public/assets/Resume_Sajeevan_Veeriah.pdf'))
-execFileSync('unzip', ['-tq', join(root, 'assets/20260903-Robotics-Learning-Roadmap-Rev00.docx')])
+const roadmap = join(root, 'assets/20260903-Robotics-Learning-Roadmap-Rev00.docx')
+if (process.platform === 'win32') {
+  execFileSync('python', ['-c', `
+import sys
+from zipfile import ZipFile
+with ZipFile(sys.argv[1]) as document:
+    if document.testzip() is not None or not document.read('word/document.xml'):
+        sys.exit('Invalid roadmap document')
+`, roadmap])
+} else {
+  execFileSync('unzip', ['-tq', roadmap])
+}
 const home = readFileSync(join(root, 'index.html'), 'utf8')
 for (const text of ['Robotics, Mechatronics, AI/ML &amp; End-To-End Automation Engineer', 'One system, six layers', 'Resume_Sajeevan_Veeriah.pdf', 'Complete project index']) {
   assert.ok(home.includes(text), `home page is missing "${text}"`)
