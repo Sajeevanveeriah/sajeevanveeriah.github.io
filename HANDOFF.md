@@ -2,6 +2,12 @@
 
 Maintain the engineering portfolio, journal and contact relay.
 
+## 12 December 2026: build tools and Windows verification
+
+Wrangler 4.173.1 and the refreshed lockfile remove both advisory matches and the remaining WebSocket audit finding. The Windows export check uses the Python standard library rather than assuming Git for Windows ships `unzip`. It reads the archive, checks the CRCs and requires a non-empty Word document. Linux and macOS retain the existing `unzip -tq` check.
+
+The Windows build, lint, type check, export, Worker dry run and Pages mirror passed. The export contains 47 sitemap routes and 133 required files. The archive test accepted the published document and rejected damaged, empty and missing document data. Site copy, fees, contact settings and routing are unchanged.
+
 ## Work at 24 November 2026 - Next.js security update
 
 - Raised `next` and `eslint-config-next` from 15.5.28 to 15.5.29 (`package.json`, `package-lock.json`) to clear the GitHub security alert for next 15.0.0 to 15.5.28. This replaces Dependabot pull request 155.

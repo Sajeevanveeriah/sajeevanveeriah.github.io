@@ -35,7 +35,7 @@
     "lighthouse": "^13.4.1",
     "playwright": "^1.62.0",
     "typescript": "^5.9.2",
-    "wrangler": "4.152.0"
+    "wrangler": "4.173.1"
   },
   "overrides": {
     "next": {
