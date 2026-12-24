@@ -86,3 +86,7 @@ The earlier portfolio was removed from the tree on 15 October 2026 and remains a
 ## Project handoff
 
 Read the [project handoff](HANDOFF.md) for current work, checks and the next step.
+
+## Dependency maintenance, 24 December 2026
+
+Use npm ci to install the patched semver 6.3.2 and 7.8.6 dependencies for the static export. The portfolio content and contact relay are unchanged.

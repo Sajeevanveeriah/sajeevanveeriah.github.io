@@ -2,6 +2,10 @@
 
 Maintain the engineering portfolio, journal and contact relay.
 
+## 24 December 2026 | Patch semver in the portfolio build
+
+Use npm ci to install the patched semver 6.3.2 and 7.8.6 dependencies for the static export. The portfolio content and contact relay are unchanged. The updated npm lockfiles returned no known vulnerabilities in the 24 December audit.
+
 ## 12 December 2026: build tools and Windows verification
 
 Wrangler 4.173.1 and the refreshed lockfile remove both advisory matches and the remaining WebSocket audit finding. The Windows export check uses the Python standard library rather than assuming Git for Windows ships `unzip`. It reads the archive, checks the CRCs and requires a non-empty Word document. Linux and macOS retain the existing `unzip -tq` check.
