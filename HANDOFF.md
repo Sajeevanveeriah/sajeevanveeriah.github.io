@@ -2,6 +2,12 @@
 
 Maintain the engineering portfolio, journal and contact relay.
 
+## 26 December 2026 | Personal portfolio interface
+
+The name, current work and a custom interactive rover concept replace the simulator-first introduction. The three featured projects lead into compact project rows, research and the browser lab. Work, About, Services, Notes and Journal use the revised typography and controls. The contact relay, service fees, resume and project evidence are unchanged.
+
+Type checking, lint, production build, export (47 sitemap routes, 133 required files), Pages mirror generation and Worker dry run passed. Desktop and phone renders were inspected, including the exploded view and reduced motion. The interaction checks passed against the production export, including keyboard and no-script use. Use the pull request and deployment checks for the complete browser and Lighthouse results and verify the live release against the merge SHA.
+
 ## 24 December 2026 | Patch semver in the portfolio build
 
 Use npm ci to install the patched semver 6.3.2 and 7.8.6 dependencies for the static export. The portfolio content and contact relay are unchanged. The updated npm lockfiles returned no known vulnerabilities in the 24 December audit.

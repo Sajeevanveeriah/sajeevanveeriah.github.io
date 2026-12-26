@@ -1,9 +1,9 @@
 import Link from 'next/link'
-import { CareerChart, Figure, LayerStack, projectFigure } from '@/components/figures/Figure'
+import Image from 'next/image'
 import { Masthead } from '@/components/Masthead'
 import { ContactBand, SiteFooter } from '@/components/SiteFooter'
 import { ArrowUpRight } from '@/components/icons'
-import { DecodeText } from '@/components/DecodeText'
+import { RoverPlate } from '@/components/RoverPlate'
 import { EngineeringLab } from '@/components/EngineeringLab'
 import { SystemsBus } from '@/components/SystemsBus'
 import { ProjectShowcaseGrid } from '@/components/ProjectShowcaseGrid'
@@ -21,21 +21,21 @@ const selectedWork = [
     slug: 'autonomous-navigation-rover',
     title: 'Autonomous Navigation Rover',
     category: 'Robotics',
-    summary: 'Sensing, localisation and motion control.',
+    summary: 'I built a differential-drive rover and tested its navigation and recovery in Gazebo.',
     href: '/work/autonomous-navigation-rover/',
   },
   {
     slug: 'industrial-display-controller',
     title: 'Industrial Display Controller',
     category: 'Mechatronics',
-    summary: 'Embedded systems and electronics.',
+    summary: 'I designed the four-layer board and wrote the firmware for an industrial weight display.',
     href: '/work/industrial-display-controller/',
   },
   {
     slug: 'dooen-plant-process-model',
     title: 'Dooen Plant Process Model',
-    category: 'Automation',
-    summary: 'Process modelling, simulation and plant visualisation.',
+    category: 'Independent simulation',
+    summary: 'I modelled a potato processing line in Octave and checked the browser version against 14 simulated runs.',
     href: '/work/dooen-plant-process-model/',
   },
 ] as const
@@ -44,115 +44,72 @@ export default function Home() {
   const research = projects.filter((p) => p.publication)
   const posts = publishedPosts().slice(0, 3)
   const totalProjects = projects.length + projectIndex.reduce((n, g) => n + g.items.length, 0)
-  const firstYear = experience.at(-1)?.period.match(/\d{4}/)?.[0]
   return (
     <>
       <Masthead />
       <main id="main" className="portfolio-home">
-        <div className="hero-band">
-          <section className="container hero robotics-hero" aria-labelledby="hero-title">
-            <div className="hero-copy">
-              <p className="eyebrow">
-                <DecodeText text="Robotics, mechatronics, controls and automation" />
-              </p>
-              <h1 id="hero-title">
-                <span className="line">
-                  <span>Robotics.</span>
-                </span>
-                <span className="line">
-                  <span>Mechatronics.</span>
-                </span>
-                <span className="line">
-                  <span className="hero-mark">Controls.</span>
-                </span>
-              </h1>
-              <p className="hero-role">{site.jobTitle}</p>
-              <p className="hero-lede">
-                Hardware, control and software.
-                <br />
-                Built to work together.
-              </p>
-              <div className="hero-actions">
-                <Link className="btn btn-primary" href="/work/" prefetch={false}>
-                  Explore my work <ArrowUpRight />
-                </Link>
-                <a className="btn btn-secondary" href={site.resume}>
-                  Resume (PDF)
-                </a>
-              </div>
+        <section className="container hero" aria-labelledby="hero-title">
+          <div className="hero-copy">
+            <p className="location">
+              <svg width="17" height="17" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="1.8" fill="none" aria-hidden="true">
+                <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z" />
+                <circle cx="12" cy="10" r="2.8" />
+              </svg>
+              {site.location}
+            </p>
+            <h1 id="hero-title">
+              <span className="line"><span>Sajeevan</span></span>{' '}
+              <span className="line"><span>Veeriah</span></span>
+            </h1>
+            <p className="hero-role">{site.jobTitle}</p>
+            <p className="hero-lede">
+              I work on industrial IT and control systems at{' '}
+              <a href="#experience">Farm Frites Australia</a>.
+            </p>
+            <div className="hero-actions">
+              <a className="btn btn-primary" href="#work">
+                View work
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+                  <path d="M12 3v17M5 13l7 7 7-7" />
+                </svg>
+              </a>
+              <a className="text-link" href={site.resume}>
+                Resume (PDF) <ArrowUpRight size={18} />
+              </a>
             </div>
-            <EngineeringLab />
-          </section>
-          <div className="container current-role">
-            <div>
-              <span className="eyebrow">Currently at</span>
-              <strong>Farm Frites Australia</strong>
-            </div>
-            <div>
-              <span className="eyebrow">Role</span>
-              <span>Industrial IT/OT/IIoT &amp; Systems Engineer</span>
-            </div>
-            <a className="text-link" href="#experience">
-              View experience <ArrowUpRight />
-            </a>
           </div>
-          <section className="container stats" aria-label="Portfolio at a glance">
-            <dl>
-              <div>
-                <dt>Case studies</dt>
-                <dd>{projects.length}</dd>
-              </div>
-              <div>
-                <dt>Projects in the index</dt>
-                <dd>{totalProjects}</dd>
-              </div>
-              <div>
-                <dt>Journal articles</dt>
-                <dd>{publishedPosts().length}</dd>
-              </div>
-              <div>
-                <dt>In industry since</dt>
-                <dd>{firstYear}</dd>
-              </div>
-            </dl>
-          </section>
-        </div>
+          <RoverPlate />
+        </section>
 
         <section className="section container" id="work" aria-labelledby="featured-title">
           <div className="section-head selected-heading">
-            <div>
-              <p className="eyebrow">Selected engineering work</p>
-              <h2 id="featured-title">
-                Built across
-                <br />
-                disciplines<span className="accent-dot">.</span>
-              </h2>
-            </div>
+            <h2 id="featured-title">Selected work</h2>
+            <Link className="text-link" href="/work/" prefetch={false}>
+              All {totalProjects} projects <ArrowUpRight size={18} />
+            </Link>
           </div>
           <div className="selected-projects">
-            {selectedWork.map((project, idx) => {
+            {selectedWork.map((project) => {
               const media = getProjectMedia(project.slug)
               return (
                 <article className="selected-project" key={project.slug}>
-                  <div className="selected-copy">
-                    <p className="eyebrow">{project.category}</p>
-                    <h3>
-                      <Link href={project.href} prefetch={false}>
-                        {project.title}
-                      </Link>
-                    </h3>
-                    <p>{project.summary}</p>
-                    <Link className="text-link" href={project.href} prefetch={false}>
-                      View project <ArrowUpRight />
-                    </Link>
-                  </div>
-                  <div className="selected-figure media-frame">
-                    {media.video ? (
-                      <LoopingVideo video={media.video} priority={idx === 0} />
+                  <div className="media-frame">
+                    {project.slug === 'industrial-display-controller' ? (
+                      <Image src="/assets/display-controller/20260915-Display-Controller-CAD-Overview-Rev00.webp"
+                        alt="CAD view of the display controller board" width={960} height={720} />
+                    ) : media.video ? (
+                      <LoopingVideo video={media.video} showCaption={false} />
                     ) : (
-                      <PictureMedia media={media.image} priority={idx === 0} />
+                      <PictureMedia media={media.image} />
                     )}
                   </div>
+                  <p className="discipline">{project.category}</p>
+                  <h3>
+                    <Link href={project.href} prefetch={false}>
+                      {project.title} <ArrowUpRight size={20} />
+                    </Link>
+                  </h3>
+                  <p>{project.summary}</p>
                 </article>
               )
             })}
@@ -160,69 +117,47 @@ export default function Home() {
 
           <ProjectShowcaseGrid />
 
-          <Link className="text-link" href="/work/" prefetch={false}>
-            See all {totalProjects} projects <ArrowUpRight />
-          </Link>
-
           <section className="research-band" id="research" aria-labelledby="research-title">
-            <div>
-              <p className="eyebrow">Independent research</p>
-              <h2 id="research-title">From a working question to a published method.</h2>
-              <p>
-                Independent research connecting physical systems, control and autonomy. Explore the methods and results on Zenodo.
-              </p>
-            </div>
+            <h2 id="research-title">Independent research</h2>
             <ul>
-              {research.map((p) => {
-                const media = getProjectMedia(p.slug)
-                return (
-                  <li key={p.slug}>
-                    <div className="media-frame">
-                      <PictureMedia media={media.image} />
-                    </div>
-                    {projectFigure(p.slug) && <Figure spec={projectFigure(p.slug)!} />}
-                    <div>
-                      <h3>
-                        <Link href={`/work/${p.slug}/`} prefetch={false}>
-                          {p.title}
-                        </Link>
-                      </h3>
-                      <p>{p.proof}</p>
-                      <a className="text-link" href={p.publication!.url}>
-                        {p.publication!.label} <ArrowUpRight />
-                      </a>
-                    </div>
-                  </li>
-                )
-              })}
+              {research.map((p) => (
+                <li key={p.slug}>
+                  <h3>
+                    <Link href={`/work/${p.slug}/`} prefetch={false}>
+                      {p.title}
+                    </Link>
+                  </h3>
+                  <p>{p.proof}</p>
+                  <a className="text-link" href={p.publication!.url}>
+                    {p.publication!.label} <ArrowUpRight />
+                  </a>
+                </li>
+              ))}
             </ul>
           </section>
         </section>
 
-        <section className="section container system-overview" aria-labelledby="systems-title">
+        <section className="section container" id="lab" aria-labelledby="lab-title">
           <div className="section-head">
             <div>
-              <p className="eyebrow">Connected disciplines</p>
-              <h2 id="systems-title">One system, six layers</h2>
-              <p>
-                Explore how physical mechanics, electronics, embedded firmware, autonomy, industrial data and verification connect across the portfolio.
-              </p>
+              <h2 id="lab-title">Robotics lab</h2>
+              <p>Set a waypoint for the rover, move a robot arm or tune a PID controller. The simulations run in your browser without ROS 2.</p>
             </div>
           </div>
+          <EngineeringLab />
+        </section>
+
+        <section className="section container system-overview" aria-labelledby="systems-title">
+          <div className="section-head">
+            <h2 id="systems-title">One system, six layers</h2>
+          </div>
           <SystemsBus />
-          <figure className="fig-frame stack-reference">
-            <LayerStack />
-          </figure>
         </section>
 
         <section className="section" aria-label="Career and learning">
           <div className="container split">
             <div id="experience">
-              <p className="eyebrow">Career</p>
-              <h2>Engineering shaped by industry.</h2>
-              <figure className="fig-frame section-figure">
-                <CareerChart />
-              </figure>
+              <h2>Experience</h2>
               <ol className="compact-timeline">
                 {experience.map((e) => (
                   <li key={e.role}>
@@ -239,11 +174,7 @@ export default function Home() {
               </Link>
             </div>
             <div>
-              <p className="eyebrow">Learning pathway</p>
-              <h2>Learn it by building it.</h2>
-              <p className="section-intro">
-                A six-month robotics roadmap, from bench fundamentals to a documented robot-learning project.
-              </p>
+              <h2>Robotics learning plan</h2>
               <InteractiveRoadmap />
               <Link className="text-link" href="/notes/" prefetch={false}>
                 Open the roadmap <ArrowUpRight />
@@ -254,13 +185,7 @@ export default function Home() {
 
         <section className="section container" id="capabilities" aria-labelledby="foundation-title">
           <div className="section-head">
-            <div>
-              <p className="eyebrow">Professional foundation</p>
-              <h2 id="foundation-title">The disciplines behind the work.</h2>
-              <p>
-                Mechatronics education, industry experience and a toolkit that connects physical systems with their software.
-              </p>
-            </div>
+            <h2 id="foundation-title">Qualifications and skills</h2>
           </div>
           <div className="foundation">
             <div className="foundation-facts">
@@ -292,11 +217,7 @@ export default function Home() {
 
         <section className="section container" id="journal" aria-labelledby="journal-title">
           <div className="section-head">
-            <div>
-              <p className="eyebrow">Journal</p>
-              <h2 id="journal-title">Engineering decisions, explained.</h2>
-              <p>Recent notes on design choices, practical tests and what the results can tell us.</p>
-            </div>
+            <h2 id="journal-title">Recent writing</h2>
             <Link className="text-link" href="/blog/" prefetch={false}>
               All posts <ArrowUpRight />
             </Link>
@@ -336,11 +257,7 @@ export default function Home() {
 
         <section className="section container" id="project-index" aria-labelledby="index-title">
           <div className="section-head">
-            <div>
-              <p className="eyebrow">Complete project index</p>
-              <h2 id="index-title">Projects, research and industry contributions.</h2>
-              <p>Explore the full body of work, from independent prototypes to client software and production support.</p>
-            </div>
+            <h2 id="index-title">Complete project index</h2>
             <Link className="text-link" href="/work/" prefetch={false}>
               Search the catalogue <ArrowUpRight />
             </Link>

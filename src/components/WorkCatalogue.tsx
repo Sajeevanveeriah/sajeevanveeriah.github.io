@@ -5,7 +5,6 @@ import Link from 'next/link'
 import { projects, projectIndex, type Project } from '@/content/projects'
 import { getIndexedProjectMedia, getProjectMedia } from '@/content/media'
 import { ProjectCard } from './ProjectCard'
-import { PictureMedia } from './PictureMedia'
 import { ProjectDossierDrawer, type DossierEntry } from './ProjectDossierDrawer'
 
 const categories = ['All', 'Robotics', 'Embedded', 'Software', 'Industrial'] as const
@@ -130,12 +129,9 @@ export function WorkCatalogue() {
       {more.length > 0 && (
         <section className="catalogue-group" aria-labelledby="more-title">
           <h2 id="more-title">More projects and delivery</h2>
-          <ul className="project-list with-figures">
+          <ul className="project-list">
             {more.map((p) => (
               <li key={p.title} data-project={p.title}>
-                <div className="list-fig media-frame">
-                  <PictureMedia media={getIndexedProjectMedia(p.title)} />
-                </div>
                 <span className="card-kicker">{p.category}</span>
                 <h3>{p.href ? <Link href={p.href} prefetch={false}>{p.title}</Link> : p.title}</h3>
                 <p>{p.summary}</p>

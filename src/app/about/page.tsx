@@ -17,8 +17,7 @@ export default function About() {
       <Masthead current="about" />
       <main id="main" className="container">
         <header className="page-head">
-          <p className="eyebrow">About</p>
-          <h1>At home between the workshop and the software.</h1>
+          <h1>About Sajeevan Veeriah</h1>
           <p>{site.profile}</p>
           <p>{workingStyle}</p>
           <div className="hero-actions"><Link className="btn btn-primary" href="/work/" prefetch={false}>Explore my work</Link><a className="btn btn-secondary" href={site.resume}>Resume (PDF)</a></div>

@@ -4,8 +4,6 @@ import { useMemo, useState } from 'react'
 import Link from 'next/link'
 import { projects, projectIndex } from '@/content/projects'
 import { getIndexedProjectMedia, getProjectMedia } from '@/content/media'
-import { ArrowUpRight } from './icons'
-import { PictureMedia } from './PictureMedia'
 import { ProjectDossierDrawer, type DossierEntry } from './ProjectDossierDrawer'
 
 const CATEGORIES = ['All', 'Robotics', 'Embedded', 'Industrial', 'Software'] as const
@@ -68,7 +66,7 @@ export function ProjectShowcaseGrid() {
 
   return (
     <div className="project-showcase">
-      <div className="showcase-controls">
+      <div className="showcase-controls js-only">
         <div className="segmented" role="group" aria-label="Filter home projects by discipline">
           {CATEGORIES.map((c) => (
             <button
@@ -100,52 +98,39 @@ export function ProjectShowcaseGrid() {
       </div>
 
       <p className="result-count" role="status">
-        Showing {filtered.length} of {allEntries.length} verified engineering records
+        {filtered.length} {filtered.length === 1 ? 'project' : 'projects'}
       </p>
 
       <div className="card-grid compact" data-testid="showcase-grid">
         {filtered.map((entry) => (
           <article className="project-card showcase-card" key={entry.id} data-project={entry.id}>
-            <div className="media-frame">
-              <PictureMedia media={entry.media} />
-            </div>
-            <div className="project-card-body">
-              <div className="card-meta-row">
-                <span className="card-kicker">{entry.category}</span>
-                <span className="evidence-tag">{entry.kind === 'case-study' ? 'Case study' : 'Index record'}</span>
-              </div>
-              <h3>
-                {entry.project ? (
-                  <Link href={`/work/${entry.project.slug}/`} prefetch={false}>
-                    {entry.title}
-                  </Link>
-                ) : entry.href?.startsWith('http') ? (
-                  <a href={entry.href} target="_blank" rel="noopener noreferrer">
-                    {entry.title}
-                  </a>
-                ) : (
-                  <Link href={entry.href ?? `/work/?q=${encodeURIComponent(entry.title)}`} prefetch={false}>
-                    {entry.title}
-                  </Link>
-                )}
-              </h3>
-              <p>{entry.summary}</p>
-              <p className="project-status">{entry.status}</p>
-              <div className="card-actions">
-                <button
-                  type="button"
-                  className="btn btn-secondary btn-small js-only"
-                  onClick={() => setActiveDossier(entry)}
-                >
-                  Inspect dossier
-                </button>
-                {entry.project && (
-                  <Link className="text-link" href={`/work/${entry.project.slug}/`} prefetch={false}>
-                    Full record <ArrowUpRight />
-                  </Link>
-                )}
-              </div>
-            </div>
+            <span className="discipline">{entry.category}</span>
+            <h3 id={`title-${entry.id}`}>
+              {entry.project ? (
+                <Link href={`/work/${entry.project.slug}/`} prefetch={false}>
+                  {entry.title}
+                </Link>
+              ) : entry.href?.startsWith('http') ? (
+                <a href={entry.href} target="_blank" rel="noopener noreferrer">
+                  {entry.title}
+                </a>
+              ) : (
+                <Link href={entry.href ?? `/work/?q=${encodeURIComponent(entry.title)}`} prefetch={false}>
+                  {entry.title}
+                </Link>
+              )}
+            </h3>
+            <button
+              type="button"
+              className="inspect js-only"
+              aria-describedby={`title-${entry.id}`}
+              onClick={() => setActiveDossier(entry)}
+            >
+              Inspect dossier
+              <svg width="16" height="16" viewBox="0 0 16 16" stroke="currentColor" strokeWidth="1.5" fill="none" aria-hidden="true">
+                <path d="M8 2v12M2 8h12" />
+              </svg>
+            </button>
           </article>
         ))}
       </div>
