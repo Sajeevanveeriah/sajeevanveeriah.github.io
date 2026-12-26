@@ -486,6 +486,7 @@ kbd { font: 500 11px/1 var(--mono); padding: 4px 6px; border-radius: 6px; border
   .record-nav { grid-template-columns: minmax(0, 1fr); }
   .record-nav a:last-child { text-align: left; }
   .form-row { grid-template-columns: minmax(0, 1fr); }
+  .blog-header .post-meta { column-gap: 8px; }
   .blog-body { font-size: 17px; }
   .blog-body > p:first-child { font-size: 18px; }
   .blog-body table, .blog-body thead, .blog-body tbody, .blog-body tr, .blog-body th, .blog-body td { display: block; width: 100%; }
