@@ -33,11 +33,8 @@ export default function Blog() {
       <Masthead current="blog" />
       <main id="main" className="container blog-index">
         <header className="page-head">
-          <p className="eyebrow">Journal</p>
-          <h1>Notes from the bench.</h1>
-          <p>
-            Design choices, calculations and lessons from robotics, embedded systems, industrial automation and software. Follow a worked example, investigate a failure or look inside one of my projects.
-          </p>
+          <h1>Engineering journal</h1>
+          <p>Working notes on robotics, controls and software, including the calculations and tests behind my projects.</p>
         </header>
         <noscript>
           <style>{'.journal-controls{display:none}'}</style>

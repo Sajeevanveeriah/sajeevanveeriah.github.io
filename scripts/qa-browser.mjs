@@ -394,6 +394,16 @@ try {
   assert.ok(await page.getByRole("button", { name: "Switch to dark theme" }).isVisible());
   console.log("Header toggle and footer appearance control passed");
 
+  const roverView = page.getByRole("checkbox", { name: "Exploded view" });
+  const scanner = page.locator(".rover-assembly > .rover-head");
+  const position = await scanner.boundingBox();
+  await roverView.press("Space");
+  assert.equal(await roverView.isChecked(), true);
+  await page.waitForFunction((y) => document.querySelector(".rover-assembly > .rover-head").getBoundingClientRect().top < y - 40, position.y);
+  await roverView.press("Space");
+  assert.equal(await roverView.isChecked(), false);
+  assert.equal(await page.locator(".rover-plate a").getAttribute("href"), "/work/autonomous-navigation-rover/");
+
   // Interactive engineering lab, bus, dossier drawer, queue simulator and roadmap.
   await page.locator("#lab-tab-slam").click();
   const slamBefore = await page.getByTestId("slam-telemetry").innerText();
@@ -485,6 +495,10 @@ try {
   const nojs = await browser.newContext({ javaScriptEnabled: false, viewport: { width: 390, height: 844 } });
   const plain = await nojs.newPage();
   await plain.goto(baseURL + "/");
+  const plainView = plain.getByRole("checkbox", { name: "Exploded view" });
+  await plainView.check();
+  assert.equal(await plainView.isChecked(), true);
+  assert.equal(await plain.locator(".selected-projects a").count(), 3);
   assert.equal(await plain.getByRole("link", { name: "Request a service", exact: true }).getAttribute("href"), "/services/");
   await plain.goto(baseURL + "/services/");
   assert.equal(await plain.locator(".rate-card > div").count(), 8);

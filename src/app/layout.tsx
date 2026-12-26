@@ -1,11 +1,11 @@
 import type { Metadata, Viewport } from 'next'
 import { archivoFont } from './fonts'
-import { Motion } from '@/components/Motion'
 import { site } from '@/content/site'
 import { defaultShareImage } from '@/content/seo'
 import './globals.css'
 import './robotics.css'
 import './figures.css'
+import './portfolio.css'
 
 export const metadata: Metadata = {
   other: { 'portfolio-release': process.env.GITHUB_SHA ?? 'local' },
@@ -69,7 +69,6 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       <body>
         <a className="skip-link" href="#main">Skip to content</a>
         {children}
-        <Motion />
       </body>
     </html>
   )

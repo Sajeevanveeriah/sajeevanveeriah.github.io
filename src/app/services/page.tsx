@@ -49,7 +49,7 @@ export default function Services() {
         </div>
 
         <section className="section container" id="areas" aria-labelledby="areas-title">
-          <div className="section-head"><div><p className="eyebrow">Service areas</p><h2 id="areas-title">Six areas, one way of working.</h2><p>Each area starts with a paid Define phase and ends with a tested system and the records behind it. Each links to work already on this site, with its own description of what it covers.</p></div></div>
+          <div className="section-head"><div><p className="eyebrow">Service areas</p><h2 id="areas-title">Engineering services</h2><p>Each area starts with a paid Define phase and ends with a tested system and the records behind it. Each links to work already on this site, with its own description of what it covers.</p></div></div>
           <div className="service-areas">
             {areas.map((area) => { const lead = resolveProof(area.proof[0]!); return (
               <article className="panel service-area" id={area.id} key={area.id} aria-labelledby={`${area.id}-title`}>
@@ -84,7 +84,7 @@ export default function Services() {
         </section>
 
         <section className="section container" id="phases" aria-labelledby="phases-title">
-          <div className="section-head"><div><p className="eyebrow">How it runs</p><h2 id="phases-title">A short Define phase first. Then fixed-price design work.</h2><p>Each phase ends with something you keep, and the next phase is quoted from it.</p></div></div>
+          <div className="section-head"><div><p className="eyebrow">How it runs</p><h2 id="phases-title">Defining and delivering a project</h2><p>Each phase ends with something you keep, and the next phase is quoted from it.</p></div></div>
           <Figure spec={phasesFigure} className="section-figure" />
           <ol className="roadmap">
             {phases.map((p) => (
@@ -103,7 +103,7 @@ export default function Services() {
         </section>
 
         <section className="section container" id="rates" aria-labelledby="rates-title">
-          <div className="section-head"><div><p className="eyebrow">Rate basis</p><h2 id="rates-title">Fixed price where the scope is fixed. Hourly, and capped, where it is not.</h2><p>Australian dollars, excluding GST. Every quote states the basis, the cap and what you receive.</p></div></div>
+          <div className="section-head"><div><p className="eyebrow">Rate basis</p><h2 id="rates-title">Fixed fees and hourly rates</h2><p>I quote a fixed fee for an agreed scope. Otherwise, I charge by the hour with a cap. Prices in Australian dollars, excluding GST. Every quote states the basis, the cap and what you receive.</p></div></div>
           <dl className="rate-card">
             {rateCard.map((r) => <div key={r.item}><dt>{r.item}</dt><dd>{r.basis}</dd></div>)}
           </dl>

@@ -11,15 +11,15 @@ A static Next.js portfolio for robotics, embedded mechatronics, industrial autom
 
 | Route | Content |
 | --- | --- |
-| `/` | Hero 60 FPS interactive engineering lab (`ROS 2 SLAM`, `3-DOF Arm`, `PID Scope`) plus launch reel, current role, selected projects, filterable showcase with slide-over dossiers, research, animated 6-layer systems bus, career timeline, interactive 6-month roadmap, foundation, recent posts with Little's Law M/M/1 simulator, contact and complete 26-project index |
-| `/work/` | All 26 projects: eleven case studies and the delivery list, each with dedicated 16:9 media, category filters, search and shareable URLs |
+| `/` | Personal introduction and interactive rover concept, three selected projects, filterable dossier list, research, browser simulations, systems bus, career timeline, learning plan, qualifications, journal, contact and complete project index |
+| `/work/` | All 26 projects: eleven illustrated case studies and fifteen shorter records, with discipline filters, search, dossiers and shareable URLs |
 | `/work/<slug>/` | Case studies: 16:9 media/looping demo header, inline system diagram, contribution, architecture, decisions, verification, previous and next |
 | `/services/` | Voltwyn services: six service areas with proof links, the Define phase, the rate basis and an enquiry form |
 | `/about/` | Full career timeline, education, community and life beyond work |
 | `/notes/` | Interactive six-month robotics roadmap with clickable monthly phases, builds, resources and the DOCX download |
 | `/blog/` | Journal with dedicated 16:9 post media, interactive M/M/1 Queue Simulator on queue articles, topic filters (`?topic=`), individual articles and an RSS feed at `/blog/feed.xml` |
 
-The design uses shared stylesheets (`src/app/globals.css`, `src/app/robotics.css` and `src/app/figures.css`) built on Voltwyn colour tokens (Night Navy `#0F1E33`, deep canvas `#091320`, Volt Amber `#F5B700`, Cloud `#F4F6F9`) with working Light and Dark themes. A first visit defaults to `system` (`prefers-color-scheme`), with a header Light/Dark toggle and a footer Light/System/Dark selector. Interactive canvas simulations (`EngineeringLab`), the animated 6-layer `SystemsBus`, `QueueSimulator`, `ProjectDossierDrawer` and `LoopingVideo` respect `prefers-reduced-motion: reduce` (falling back to static 16:9 poster images). Every video asset is served with HTTP 206 byte-range support via `worker/index.ts`.
+The design uses shared stylesheets (`src/app/globals.css`, `src/app/portfolio.css`, `src/app/robotics.css` and `src/app/figures.css`) built on Voltwyn colour tokens (Night Navy `#0F1E33`, deep canvas `#091320`, Volt Amber `#F5B700`, Cloud `#F4F6F9`) with working Light and Dark themes. A first visit defaults to `system` (`prefers-color-scheme`), with a header Light/Dark toggle and a footer Light/System/Dark selector. Interactive canvas simulations (`EngineeringLab`), the animated 6-layer `SystemsBus`, `QueueSimulator`, `ProjectDossierDrawer` and `LoopingVideo` respect `prefers-reduced-motion: reduce` (falling back to static 16:9 poster images). Every video asset is served with HTTP 206 byte-range support via `worker/index.ts`.
 
 ### Media layout
 
@@ -40,9 +40,9 @@ npx wrangler secret put CONTACT_FROM     # e.g. "Portfolio <forms@your-verified-
 
 Until they are set the endpoint answers 503 and the form tells the visitor to try again later, keeping their message in the form. No address is ever sent to the browser.
 
-Project cards identify the evidence stage, from simulation and prototypes to client work. The home page curates four supporting projects and links to both independent research reports. New process-simulation and service-desk entries are grounded in their public repositories; they do not imply a connected factory or a deployed business backend.
+The [design reference](DESIGN.md) covers typography, themes and responsive behaviour. The home page uses a server-rendered SVG rover concept with an assembled and exploded view controlled by a native checkbox. It links to the ROS 2 case study. The browser lab below the work section models navigation, arm kinematics and PID control without running a ROS stack.
 
-The November 2026 redesign gives every piece of work a figure. Figures are inline SVG diagrams built from a small kit (`src/components/figures/kit.tsx`): a grid of labelled boxes and arrows that takes the page typeface and both colour themes. Each figure is a short specification in `src/components/figures/specs.tsx`, keyed by case-study slug, project-index title or post slug, and its labels and numbers restate the record it sits beside. The kit fails the build if a label does not fit its box, so text is never cut. The hero is a closed sense, think and act loop; the career section draws roles to scale from their dates; the six layers are an exploded stack. Screenshots and CAD renders that show real work stay as images. Styles for figures are in `src/app/figures.css`.
+The selected work section uses a navigation simulation, the display controller CAD view and an independent plant study. Case studies distinguish simulations, prototypes and client work. Technical diagrams use the inline SVG kit in `src/components/figures/`. About retains the scaled career chart and detailed timeline.
 
 The October 2026 image refresh replaced conceptual hardware scenes with original SVG engineering diagrams. The industrial display controller graphic embeds the actual PCB CAD render. Existing analytical chart values, archive CAD and attributed research figures are preserved. SVG journal covers have matching PNG files for social previews. The logo is unchanged.
 

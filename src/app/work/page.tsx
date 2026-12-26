@@ -15,10 +15,8 @@ export default function Work() {
       <Masthead current="work" />
       <main id="main" className="container work-index">
         <header className="page-head">
-          <p className="eyebrow">Work</p>
-          <h1>See what I build. See how I think.</h1>
-          <p>Robots, embedded devices, industrial systems and software for the people using them. Explore the challenge, my contribution, the design decisions and the evidence behind each case study.</p>
-          <p>Project labels distinguish prototypes, simulations, research and client work. Search by a project, tool or discipline to find the work most relevant to you.</p>
+          <h1>Engineering projects</h1>
+          <p>Search by project, tool or discipline. Each case study explains what I built and how I tested it.</p>
         </header>
         <noscript><style>{".catalogue-controls{display:none}"}</style><p className="result-count">All projects are listed below. Turn on JavaScript to search and filter.</p></noscript>
         <WorkCatalogue />

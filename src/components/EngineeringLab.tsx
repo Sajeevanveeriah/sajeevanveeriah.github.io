@@ -1419,9 +1419,10 @@ export function EngineeringLab({
         <p>{activeMeta.detail}</p>
       </div>
 
-      <div className="eng-lab-reel">
-        <LoopingVideo video={videoLibrary.heroLaunch} priority compact />
-      </div>
+      <details className="eng-lab-reel">
+        <summary>Watch the robotics reel</summary>
+        <LoopingVideo video={videoLibrary.heroLaunch} compact />
+      </details>
     </div>
   )
 }

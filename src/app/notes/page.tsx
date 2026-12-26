@@ -20,7 +20,7 @@ export default function Notes() {
       <main id="main" className="container">
         <header className="page-head">
           <p className="eyebrow">Notes</p>
-          <h1>Build. Test. Understand.</h1>
+          <h1>Robotics learning plan</h1>
           <p>{learningGuide.description}</p>
           <a className="btn btn-primary" href={learningGuide.docx} download>
             Download the roadmap (DOCX)

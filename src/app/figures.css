@@ -39,7 +39,6 @@
 
 /* Figures in cards, lists and sections */
 .card-fig { margin: 12px 12px 0; padding: 12px; }
-.selected-figure { min-width: 0; }
 .record-figure { max-width: 940px; }
 .record-figure + .project-media { margin-top: 24px; }
 .record-body .project-media figcaption { align-items: baseline; }
@@ -49,13 +48,6 @@
 .post-feature .fig-frame { align-self: center; }
 .blog-figure .fig-frame { padding: clamp(10px, 2vw, 24px); }
 .service-area .fig-frame { margin: 0 0 4px; padding: 10px; }
-.project-list.with-figures { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 440px), 1fr)); gap: var(--gap); border-top: 0; }
-.project-list.with-figures li { display: flex; flex-direction: column; align-items: stretch; gap: 8px; min-width: 0; padding: 0 0 24px; border-bottom: 0; border-radius: var(--radius-large); background: var(--surface); }
-.project-list.with-figures .list-fig { display: grid; align-items: center; grid-template-columns: minmax(0, 1fr); overflow: hidden; margin: 12px 12px 8px; padding: 12px; min-height: 0; border-radius: var(--radius); background: var(--fig-bg); }
-.project-list.with-figures .list-fig:has(img) { aspect-ratio: 16 / 9; padding: 0; background: var(--media); }
-.project-list.with-figures .list-fig img { width: 100%; height: 100%; object-fit: contain; }
-.project-list.with-figures li > :not(.list-fig) { margin-inline: 24px; }
-.project-list.with-figures .card-kicker { text-align: left; }
 .robotics-art.fig-frame { padding: 0; }
 
 @media (max-width: 1024px) {
@@ -64,4 +56,4 @@
 @media (prefers-reduced-motion: reduce) {
   .fig-live .fig-edge { animation: none; stroke-dasharray: none; }
 }
-@media (max-width: 720px) { .fig-frame { padding: 8px; } .card-fig, .project-list.with-figures .list-fig { padding: 8px; } }
+@media (max-width: 720px) { .fig-frame { padding: 8px; } .card-fig { padding: 8px; } }
