@@ -1,6 +1,6 @@
 # Sajeevan Veeriah - Engineering Portfolio
 
-Project instructions for Claude Code and Codex are in [AGENTS.md](AGENTS.md).
+Project instructions for coding assistants are in [AGENTS.md](AGENTS.md).
 
 A static Next.js portfolio for robotics, embedded mechatronics, industrial automation and engineering software.
 

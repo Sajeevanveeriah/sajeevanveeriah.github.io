@@ -84,4 +84,4 @@ branch protection, or changing repository settings or secrets.
 
 ## Project handoff
 
-Read [HANDOFF.md](HANDOFF.md) when starting or resuming work. Before switching between Claude and Codex, record the current task, changes, checks and next step there.
+Read [HANDOFF.md](HANDOFF.md) when starting or resuming work. Before a handoff or platform change, record the current task, changes, checks and next step there.
